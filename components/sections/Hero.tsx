@@ -1,7 +1,8 @@
 'use client'
 
+import { useRef, useState } from 'react'
 import { motion, type Variants } from 'framer-motion'
-import { ArrowDown, Mail, Sparkles } from 'lucide-react'
+import { ArrowDown, Mail, Sparkles, Volume2, VolumeX } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from '@/components/ui/SocialIcons'
 import { Button } from '@/components/ui/Button'
 import { personal } from '@/data/personal'
@@ -16,12 +17,48 @@ const itemVariants: Variants = {
 }
 
 export function Hero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+  const [isMuted, setIsMuted] = useState(true)
+
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   }
 
+  const toggleSound = () => {
+    const video = videoRef.current
+    if (!video) return
+    video.muted = !video.muted
+    setIsMuted(video.muted)
+  }
+
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-slate-950 pt-16">
+      {/* Background intro video */}
+      <video
+        ref={videoRef}
+        autoPlay
+        muted
+        loop
+        playsInline
+        className="absolute inset-0 w-full h-full object-cover"
+        poster="/image.png"
+      >
+        <source src="/shahzad-intro.mp4" type="video/mp4" />
+      </video>
+
+      {/* Dark overlay for readability */}
+      <div className="absolute inset-0 bg-slate-950/75" />
+
+      {/* Sound toggle */}
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={isMuted ? 'Unmute intro video' : 'Mute intro video'}
+        className="absolute top-20 right-4 sm:right-6 z-20 p-2.5 rounded-full border border-slate-700/60 bg-slate-900/70 text-slate-300 backdrop-blur-sm hover:text-white hover:bg-slate-800 transition-colors"
+      >
+        {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+      </button>
+
       {/* Animated grid background */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_80%_at_50%_50%,#000_40%,transparent_100%)] opacity-40" />
 

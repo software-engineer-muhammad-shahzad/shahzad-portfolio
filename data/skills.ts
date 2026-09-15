@@ -41,13 +41,32 @@ export const skillCategories: SkillCategory[] = [
     icon: '🛠',
     skills: [
       { name: 'Python / Django', level: 88 },
+      { name: 'Django Channels', level: 85 },
+      { name: 'Celery', level: 83 },
+      { name: 'Redis', level: 84 },
       { name: 'FastAPI / Flask', level: 82 },
       { name: 'Node.js', level: 78 },
       { name: 'REST APIs', level: 92 },
       { name: 'Firebase (Auth / Firestore / Storage)', level: 90 },
+      { name: 'Supabase', level: 82 },
       { name: 'PostgreSQL', level: 83 },
+      { name: 'SQL', level: 86 },
       { name: 'MongoDB / Prisma', level: 80 },
       { name: 'SQLite', level: 85 },
+    ],
+  },
+  {
+    category: 'Real-Time & AI Systems',
+    icon: '💬',
+    skills: [
+      { name: 'WebSockets', level: 88 },
+      { name: 'Django Channels (Consumers & Routing)', level: 85 },
+      { name: 'Celery + Redis (Async Task Queues)', level: 84 },
+      { name: 'Real-Time Chat Systems', level: 87 },
+      { name: 'Customer Support Chat Platforms', level: 85 },
+      { name: 'RAG Pipelines (Retrieval-Augmented Generation)', level: 80 },
+      { name: 'Vector Search / Embeddings', level: 78 },
+      { name: 'LLM Integration', level: 80 },
     ],
   },
   {
@@ -83,6 +102,7 @@ export const skillCategories: SkillCategory[] = [
 
 export const techStack = [
   'React.js', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Django',
-  'FastAPI', 'Firebase', 'PostgreSQL', 'MongoDB', 'React Query',
-  'Redux Toolkit', 'Zustand', 'Node.js', 'Shadcn UI', 'Docker',
+  'Django Channels', 'Celery', 'Redis', 'WebSockets', 'FastAPI',
+  'Firebase', 'Supabase', 'PostgreSQL', 'SQL', 'MongoDB', 'React Query',
+  'Redux Toolkit', 'Zustand', 'Node.js', 'Shadcn UI', 'Docker', 'RAG',
 ]
